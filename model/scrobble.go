@@ -19,6 +19,7 @@ type ScrobbleRepository interface {
 	CountAll(ctx context.Context, options ...QueryOptions) (int64, error)
 	Get(ctx context.Context, id string) (*Scrobble, error)
 	GetAll(ctx context.Context, options ...QueryOptions) (Scrobbles, error)
+	GetChart(ctx context.Context, options ChartOptions) ([]ChartEntry, error)
 	RecordScrobble(ctx context.Context, mediaFileID string, submissionTime time.Time) error
 }
 
